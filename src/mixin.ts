@@ -43,7 +43,10 @@ export function PostgisMixin(opts?: {
     {},
     {
       srid: 3346,
-      geojson: { maxDecimalDigits: 0, options: 0 },
+      // maxDecimalDigits matches PostGIS default (9) to preserve precision.
+      // For LKS94 (EPSG:3346, meters) 9 decimals is ~1nm; for WGS84 (4326, degrees) ~0.1mm.
+      // Override per-service if a smaller payload is needed.
+      geojson: { maxDecimalDigits: 9, options: 0 },
     },
     opts || {}
   );

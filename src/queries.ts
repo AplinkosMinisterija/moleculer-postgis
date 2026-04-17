@@ -56,7 +56,12 @@ export function geometriesAsTextQuery(
     geometry = geometry[0];
   }
 
-  let result = `'${JSON.stringify(geometry)}'`;
+  // Escape single quotes in JSON to prevent SQL injection when the JSON
+  // content contains a literal ' (e.g. in crs.properties.name, feature
+  // property strings). PostgreSQL unescapes '' back to ' before passing
+  // the text to ST_GeomFromGeoJSON, so the parsed JSON stays valid.
+  const escaped = JSON.stringify(geometry).replace(/'/g, "''");
+  let result = `'${escaped}'`;
   const multi = Array.isArray(geometry);
   if (multi) {
     result = `JSON_ARRAY_ELEMENTS(${result})`;

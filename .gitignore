@@ -66,8 +66,8 @@ typings/
 
 eslint-results.sarif
 
-# Don't track transpiled files
-dist/
+# dist/ intentionally tracked so the package can be installed directly
+# from github: URLs without requiring consumers to run the build.
 
 # Remove generated files
 generated-sources
